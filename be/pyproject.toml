@@ -1,0 +1,26 @@
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "shared.config.test_settings"
+testpaths = ["features", "shared"]
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ"]
+
+[tool.mypy]
+strict = true
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+exclude = ["\\.venv/", "/migrations/", "/tests/", "conftest\\.py"]
+disable_error_code = ["type-arg"]
+
+[[tool.mypy.overrides]]
+module = "nh3.*"
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "shared.config.test_settings"
+
+[tool.ruff.lint.per-file-ignores]
+"shared/config/test_settings.py" = ["E402", "F403"]
