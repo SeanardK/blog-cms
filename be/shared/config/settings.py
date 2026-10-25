@@ -17,9 +17,18 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 INSTALLED_APPS: list[str] = []
 
 MIDDLEWARE = [
+    "shared.http.middleware.request_log",
     "django.middleware.security.SecurityMiddleware",
+    "shared.http.middleware.body_limit",
     "django.middleware.common.CommonMiddleware",
 ]
+
+REST_FRAMEWORK = {
+    "EXCEPTION_HANDLER": "shared.http.errors.handle_exception",
+    "UNAUTHENTICATED_USER": None,
+    "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
+    "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
+}
 
 DATABASES = {
     "default": {
