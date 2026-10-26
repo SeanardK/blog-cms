@@ -14,7 +14,15 @@ USE_TZ = True
 TIME_ZONE = "UTC"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-INSTALLED_APPS: list[str] = []
+INSTALLED_APPS: list[str] = [
+    "features.identity",
+]
+
+KEYCLOAK_ISSUER = env.keycloak_issuer
+KEYCLOAK_JWKS_URL = env.keycloak_jwks_url
+KEYCLOAK_AUDIENCE = env.keycloak_audience
+KEYCLOAK_CLIENT_ID = env.keycloak_client_id
+WRITE_RATE_LIMIT = env.write_rate_limit
 
 MIDDLEWARE = [
     "shared.http.middleware.request_log",
@@ -26,6 +34,10 @@ MIDDLEWARE = [
 REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "shared.http.errors.handle_exception",
     "UNAUTHENTICATED_USER": None,
+    "DEFAULT_AUTHENTICATION_CLASSES": ["features.identity.authentication.KeycloakAuthentication"],
+    "DEFAULT_PERMISSION_CLASSES": ["features.identity.permissions.IsAuthor"],
+    "DEFAULT_THROTTLE_CLASSES": ["shared.http.throttle.WriteThrottle"],
+    "NUM_PROXIES": env.trust_proxy,
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
 }
