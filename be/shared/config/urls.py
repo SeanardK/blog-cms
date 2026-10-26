@@ -1,4 +1,4 @@
-from django.urls import URLPattern, URLResolver, path
+from django.urls import URLPattern, URLResolver, include, path
 
 from features.identity.views import me
 from shared.http.health import health
@@ -9,4 +9,5 @@ handler500 = "shared.http.errors.server_error"
 urlpatterns: list[URLPattern | URLResolver] = [
     path("api/health", health),
     path("api/me", me),
+    path("api/", include("features.taxonomy.urls")),
 ]
