@@ -17,6 +17,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 INSTALLED_APPS: list[str] = [
     "features.identity",
     "features.taxonomy",
+    "features.posts",
 ]
 
 KEYCLOAK_ISSUER = env.keycloak_issuer
