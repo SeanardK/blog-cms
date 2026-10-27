@@ -10,4 +10,5 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("api/health", health),
     path("api/me", me),
     path("api/", include("features.taxonomy.urls")),
+    path("api/", include("features.posts.urls")),
 ]
