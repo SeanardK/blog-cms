@@ -4,7 +4,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from features.identity.permissions import IsEditor
-from features.taxonomy.models import Category, Term
+from features.taxonomy.models import Category, Tag, Term
 from features.taxonomy.serializers import TermInput, TermOutput
 from features.taxonomy.services import create_term, delete_term, rename_term
 from shared.http.envelope import ok
@@ -47,3 +47,5 @@ class TermDetail(TermView):
 
 category_list = TermList.as_view(model=Category, one="Category", many="Categories")
 category_detail = TermDetail.as_view(model=Category, one="Category", many="Categories")
+tag_list = TermList.as_view(model=Tag, one="Tag", many="Tags")
+tag_detail = TermDetail.as_view(model=Tag, one="Tag", many="Tags")

@@ -2,16 +2,19 @@ import pytest
 
 pytestmark = pytest.mark.django_db
 
-path = "/api/categories"
+
+@pytest.fixture(params=["/api/categories", "/api/tags"])
+def path(request):
+    return request.param
 
 
-def create(client, name):
+def create(client, path, name):
     return client.post(path, {"name": name}, format="json")
 
 
-def test_lists_categories_by_name_without_signing_in(editor, anonymous):
-    create(editor, "Zeta")
-    create(editor, "  Alpha Notes ")
+def test_lists_terms_by_name_without_signing_in(editor, anonymous, path):
+    create(editor, path, "Zeta")
+    create(editor, path, "  Alpha Notes ")
 
     response = anonymous.get(path)
 
@@ -22,19 +25,19 @@ def test_lists_categories_by_name_without_signing_in(editor, anonymous):
     ]
 
 
-def test_ignores_a_bad_token_when_reading(anonymous):
+def test_ignores_a_bad_token_when_reading(anonymous, path):
     anonymous.credentials(HTTP_AUTHORIZATION="Bearer expired")
 
     assert anonymous.get(path).status_code == 200
 
 
 @pytest.mark.parametrize("who,status", [("anonymous", 401), ("reader", 403), ("author", 403)])
-def test_only_editors_change_categories(request, editor, who, status):
-    term = create(editor, "News").json()["data"]
+def test_only_editors_change_terms(request, editor, who, status, path):
+    term = create(editor, path, "News").json()["data"]
     client = request.getfixturevalue(who)
 
     results = [
-        create(client, "Other"),
+        create(client, path, "Other"),
         client.patch(f"{path}/{term['id']}", {"name": "Taken over"}, format="json"),
         client.delete(f"{path}/{term['id']}"),
     ]
@@ -43,19 +46,19 @@ def test_only_editors_change_categories(request, editor, who, status):
     assert [item["name"] for item in editor.get(path).json()["data"]] == ["News"]
 
 
-def test_refuses_a_name_already_used_in_any_case(editor):
-    create(editor, "News")
+def test_refuses_a_name_already_used_in_any_case(editor, path):
+    create(editor, path, "News")
 
-    response = create(editor, "NEWS")
+    response = create(editor, path, "NEWS")
 
     assert (response.status_code, response.json()["code"]) == (409, "ERR_CONFLICT")
 
 
-def test_gives_clashing_slugs_a_number(editor):
-    create(editor, "C#")
+def test_gives_clashing_slugs_a_number(editor, path):
+    create(editor, path, "C#")
 
-    assert create(editor, "C++").json()["data"]["slug"] == "c-2"
-    assert create(editor, "???").json()["data"]["slug"] == "term"
+    assert create(editor, path, "C++").json()["data"]["slug"] == "c-2"
+    assert create(editor, path, "???").json()["data"]["slug"] == "term"
 
 
 @pytest.mark.parametrize(
@@ -67,20 +70,20 @@ def test_gives_clashing_slugs_a_number(editor):
         ({"name": "Fine", "slug": "chosen"}, "slug"),
     ],
 )
-def test_validates_input(editor, body, field):
+def test_validates_input(editor, body, field, path):
     response = editor.post(path, body, format="json")
 
     assert response.status_code == 422
     assert field in response.json()["fields"]
 
 
-def test_refuses_a_body_that_is_not_an_object(editor):
+def test_refuses_a_body_that_is_not_an_object(editor, path):
     assert editor.post(path, ["name"], format="json").status_code == 422
     assert editor.post(path, "{broken", content_type="application/json").status_code == 400
 
 
-def test_renames_without_changing_the_slug_and_deletes(editor):
-    term = create(editor, "News").json()["data"]
+def test_renames_without_changing_the_slug_and_deletes(editor, path):
+    term = create(editor, path, "News").json()["data"]
 
     renamed = editor.patch(f"{path}/{term['id']}", {"name": "Updates"}, format="json")
     removed = editor.delete(f"{path}/{term['id']}")

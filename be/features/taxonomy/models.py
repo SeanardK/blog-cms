@@ -18,3 +18,8 @@ class Term(models.Model):
 class Category(Term):
     class Meta(Term.Meta):
         db_table = "categories"
+
+
+class Tag(Term):
+    class Meta(Term.Meta):
+        db_table = "tags"
