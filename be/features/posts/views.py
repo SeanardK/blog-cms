@@ -6,7 +6,7 @@ from features.identity.permissions import identity_of
 from features.posts.outputs import post_detail, post_item
 from features.posts.queries import find_post, visible_to
 from features.posts.serializers import PostFilter, PostInput
-from features.posts.services import create_draft
+from features.posts.services import create_draft, delete_post, update_post
 from shared.http.envelope import ok
 from shared.http.pagination import paginate
 from shared.http.serializers import validated
@@ -34,3 +34,13 @@ class PostList(APIView):
 class PostDetail(APIView):
     def get(self, request: Request, post_id: int) -> Response:
         return ok(post_detail(find_post(identity_of(request), post_id)), "Post found.")
+
+    def patch(self, request: Request, post_id: int) -> Response:
+        data = validated(PostInput(data=request.data, partial=True))
+        user = identity_of(request)
+        update_post(user, post_id, data)
+        return ok(post_detail(find_post(user, post_id)), "Post saved.")
+
+    def delete(self, request: Request, post_id: int) -> Response:
+        delete_post(identity_of(request), post_id)
+        return ok(None, "Post deleted.")

@@ -19,3 +19,13 @@ def find_post(user: Identity, post_id: int) -> Post:
     if post is None:
         raise NotFound()
     return post
+
+
+def lock_post(user: Identity, post_id: int) -> Post:
+    posts = Post.objects.select_for_update()
+    if not user.is_editor:
+        posts = posts.filter(author_id=user.id)
+    post = posts.filter(pk=post_id).first()
+    if post is None:
+        raise NotFound()
+    return post
