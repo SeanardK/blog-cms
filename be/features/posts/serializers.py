@@ -29,3 +29,7 @@ class PostFilter(serializers.Serializer):
         choices=["draft", "in_review", "published", "unpublished"], required=False
     )
     mine = serializers.BooleanField(default=False)
+
+
+class PreviewInput(StrictSerializer):
+    body = serializers.CharField(allow_blank=True, max_length=100_000, trim_whitespace=False)

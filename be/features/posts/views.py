@@ -3,9 +3,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from features.identity.permissions import identity_of
+from features.posts.markdown import render_markdown
 from features.posts.outputs import post_detail, post_item
 from features.posts.queries import find_post, visible_to
-from features.posts.serializers import PostFilter, PostInput
+from features.posts.serializers import PostFilter, PostInput, PreviewInput
 from features.posts.services import create_draft, delete_post, update_post
 from shared.http.envelope import ok
 from shared.http.pagination import paginate
@@ -44,3 +45,9 @@ class PostDetail(APIView):
     def delete(self, request: Request, post_id: int) -> Response:
         delete_post(identity_of(request), post_id)
         return ok(None, "Post deleted.")
+
+
+class PostPreview(APIView):
+    def post(self, request: Request) -> Response:
+        data = validated(PreviewInput(data=request.data))
+        return ok({"html": render_markdown(data["body"])}, "Preview ready.")
