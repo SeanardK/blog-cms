@@ -1,3 +1,5 @@
+from features.posts.models import Post
+
 posts_path = "/api/posts"
 
 
@@ -9,3 +11,7 @@ def draft(client, title="Demo title", **fields):
 
 def term(client, kind, name):
     return client.post(f"/api/{kind}", {"name": name}, format="json").json()["data"]
+
+
+def force(post_id, **fields):
+    Post.objects.filter(pk=post_id).update(**fields)
