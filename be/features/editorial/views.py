@@ -3,7 +3,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 
 from features.editorial.serializers import ReturnInput
-from features.editorial.services import Transition, move, send_back, submit
+from features.editorial.services import Transition, move, publish, send_back, submit, unpublish
 from features.identity.permissions import IsEditor, identity_of
 from features.posts.outputs import post_detail
 from features.posts.queries import find_post
@@ -27,3 +27,15 @@ def submit_post(request: Request, post_id: int) -> Response:
 def return_post(request: Request, post_id: int) -> Response:
     data = validated(ReturnInput(data=request.data))
     return moved(request, post_id, send_back, "Returned to draft.", data["note"])
+
+
+@api_view(["POST"])
+@permission_classes([IsEditor])
+def publish_post(request: Request, post_id: int) -> Response:
+    return moved(request, post_id, publish, "Published.")
+
+
+@api_view(["POST"])
+@permission_classes([IsEditor])
+def unpublish_post(request: Request, post_id: int) -> Response:
+    return moved(request, post_id, unpublish, "Unpublished.")
