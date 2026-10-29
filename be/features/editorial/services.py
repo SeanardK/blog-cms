@@ -17,6 +17,8 @@ class Transition:
 
 submit = Transition((Status.DRAFT,), Status.IN_REVIEW)
 send_back = Transition((Status.IN_REVIEW, Status.UNPUBLISHED), Status.DRAFT)
+publish = Transition((Status.IN_REVIEW, Status.UNPUBLISHED, Status.DRAFT), Status.PUBLISHED)
+unpublish = Transition((Status.PUBLISHED,), Status.UNPUBLISHED)
 
 
 def move(user: Identity, post_id: int, transition: Transition, note: str = "") -> None:
