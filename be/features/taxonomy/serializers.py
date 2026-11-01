@@ -20,3 +20,7 @@ class TermOutput(serializers.Serializer):
     id = serializers.IntegerField()
     name = serializers.CharField()
     slug = serializers.CharField()
+
+
+class CategoryOutput(TermOutput):
+    articles = serializers.IntegerField()

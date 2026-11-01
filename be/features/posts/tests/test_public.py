@@ -31,6 +31,19 @@ def test_lists_only_published_articles_newest_first(editor, anonymous):
     assert "id" not in response["data"][0] and "body" not in response["data"][0]
 
 
+def test_estimates_reading_time_and_counts_articles_per_section(editor, anonymous):
+    category = term(editor, "categories", "News")
+    publish(editor, "Long", body="word " * 441, categoryId=category["id"])
+    publish(editor, "Short", minutes_ago=5, categoryId=category["id"])
+    draft(editor, "Unseen", categoryId=category["id"])
+
+    minutes = [item["readMinutes"] for item in anonymous.get(path).json()["data"]]
+    sections = anonymous.get("/api/categories").json()["data"]
+
+    assert minutes == [3, 1]
+    assert sections == [{**category, "articles": 2}]
+
+
 def test_filters_by_category_and_tag(editor, anonymous):
     category = term(editor, "categories", "News")
     tag = term(editor, "tags", "Release")
