@@ -1,3 +1,4 @@
+from django.db.models import Count, Q
 from rest_framework.permissions import SAFE_METHODS, AllowAny, BasePermission
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -5,7 +6,7 @@ from rest_framework.views import APIView
 
 from features.identity.permissions import IsEditor
 from features.taxonomy.models import Category, Tag, Term
-from features.taxonomy.serializers import TermInput, TermOutput
+from features.taxonomy.serializers import CategoryOutput, TermInput, TermOutput
 from features.taxonomy.services import create_term, delete_term, rename_term
 from shared.http.envelope import ok
 from shared.http.serializers import validated
@@ -26,6 +27,10 @@ class TermView(APIView):
 class TermList(TermView):
     def get(self, request: Request) -> Response:
         terms = self.model._default_manager.all()
+        if self.model is Category:
+            published = Count("posts", filter=Q(posts__status="published"))
+            counted = terms.annotate(articles=published).order_by("name", "id")
+            return ok(CategoryOutput(counted, many=True).data, f"{self.many} found.")
         return ok(TermOutput(terms, many=True).data, f"{self.many} found.")
 
     def post(self, request: Request) -> Response:

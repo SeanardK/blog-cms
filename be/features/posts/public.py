@@ -1,4 +1,5 @@
 import html
+import math
 from typing import Any
 
 import nh3
@@ -18,6 +19,7 @@ from shared.times import stamp
 
 excerpt_length = 200
 sitemap_limit = 50_000
+words_per_minute = 220
 
 
 def published() -> QuerySet[Post]:
@@ -34,6 +36,10 @@ def excerpt_of(post: Post) -> str:
     return text[:excerpt_length].rsplit(" ", 1)[0] + "..."
 
 
+def read_minutes(body: str) -> int:
+    return max(1, math.ceil(len(body.split()) / words_per_minute))
+
+
 def public_item(post: Post) -> dict[str, Any]:
     category = post.category
     return {
@@ -46,6 +52,7 @@ def public_item(post: Post) -> dict[str, Any]:
         "tags": [{"name": tag.name, "slug": tag.slug} for tag in post.tags.all()],
         "publishedAt": stamp(post.published_at),
         "updatedAt": stamp(post.updated_at),
+        "readMinutes": read_minutes(post.body),
     }
 
 
