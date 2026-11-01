@@ -1,0 +1,1 @@
+export { LeadArticle } from './LeadArticle';

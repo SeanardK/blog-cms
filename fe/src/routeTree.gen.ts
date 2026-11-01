@@ -9,50 +9,133 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as SiteRouteImport } from './routes/_site'
+import { Route as SiteIndexRouteImport } from './routes/_site.index'
+import { Route as SiteArticlesSlugRouteImport } from './routes/_site.articles.$slug'
+import { Route as SiteSectionsSlugRouteImport } from './routes/_site.sections.$slug'
+import { Route as SiteTagsSlugRouteImport } from './routes/_site.tags.$slug'
 
-const IndexRoute = IndexRouteImport.update({
+const SiteRoute = SiteRouteImport.update({
+  id: '/_site',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteArticlesSlugRoute = SiteArticlesSlugRouteImport.update({
+  id: '/articles/$slug',
+  path: '/articles/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteSectionsSlugRoute = SiteSectionsSlugRouteImport.update({
+  id: '/sections/$slug',
+  path: '/sections/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteTagsSlugRoute = SiteTagsSlugRouteImport.update({
+  id: '/tags/$slug',
+  path: '/tags/$slug',
+  getParentRoute: () => SiteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof SiteIndexRoute
+  '/articles/$slug': typeof SiteArticlesSlugRoute
+  '/sections/$slug': typeof SiteSectionsSlugRoute
+  '/tags/$slug': typeof SiteTagsSlugRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/': typeof SiteIndexRoute
+  '/articles/$slug': typeof SiteArticlesSlugRoute
+  '/sections/$slug': typeof SiteSectionsSlugRoute
+  '/tags/$slug': typeof SiteTagsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_site': typeof SiteRouteWithChildren
+  '/_site/': typeof SiteIndexRoute
+  '/_site/articles/$slug': typeof SiteArticlesSlugRoute
+  '/_site/sections/$slug': typeof SiteSectionsSlugRoute
+  '/_site/tags/$slug': typeof SiteTagsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/articles/$slug' | '/sections/$slug' | '/tags/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/articles/$slug' | '/sections/$slug' | '/tags/$slug'
+  id:
+    | '__root__'
+    | '/_site'
+    | '/_site/'
+    | '/_site/articles/$slug'
+    | '/_site/sections/$slug'
+    | '/_site/tags/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  SiteRoute: typeof SiteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_site': {
+      id: '/_site'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof SiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_site/': {
+      id: '/_site/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/articles/$slug': {
+      id: '/_site/articles/$slug'
+      path: '/articles/$slug'
+      fullPath: '/articles/$slug'
+      preLoaderRoute: typeof SiteArticlesSlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/sections/$slug': {
+      id: '/_site/sections/$slug'
+      path: '/sections/$slug'
+      fullPath: '/sections/$slug'
+      preLoaderRoute: typeof SiteSectionsSlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/tags/$slug': {
+      id: '/_site/tags/$slug'
+      path: '/tags/$slug'
+      fullPath: '/tags/$slug'
+      preLoaderRoute: typeof SiteTagsSlugRouteImport
+      parentRoute: typeof SiteRoute
     }
   }
 }
 
+interface SiteRouteChildren {
+  SiteIndexRoute: typeof SiteIndexRoute
+  SiteArticlesSlugRoute: typeof SiteArticlesSlugRoute
+  SiteSectionsSlugRoute: typeof SiteSectionsSlugRoute
+  SiteTagsSlugRoute: typeof SiteTagsSlugRoute
+}
+
+const SiteRouteChildren: SiteRouteChildren = {
+  SiteIndexRoute: SiteIndexRoute,
+  SiteArticlesSlugRoute: SiteArticlesSlugRoute,
+  SiteSectionsSlugRoute: SiteSectionsSlugRoute,
+  SiteTagsSlugRoute: SiteTagsSlugRoute,
+}
+
+const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  SiteRoute: SiteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
