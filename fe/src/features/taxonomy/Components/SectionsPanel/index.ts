@@ -1,0 +1,1 @@
+export { SectionsPanel } from './SectionsPanel';
