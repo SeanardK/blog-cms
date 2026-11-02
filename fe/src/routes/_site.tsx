@@ -1,4 +1,4 @@
-import { createFileRoute, Link, Outlet } from '@tanstack/react-router';
+import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { SiteHeader } from '@/components/SiteHeader';
 import { StatusMessage } from '@/components/StatusMessage';
 import { listTerms } from '@/features/taxonomy';
@@ -14,13 +14,6 @@ export const Route = createFileRoute('/_site')({
         </a>
       </StatusMessage>
     </main>
-  ),
-  notFoundComponent: () => (
-    <StatusMessage title="That page was not found">
-      <Link to="/" className="text-accent underline">
-        Read the latest articles
-      </Link>
-    </StatusMessage>
   ),
 });
 

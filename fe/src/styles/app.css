@@ -60,3 +60,61 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@layer components {
+  .prose {
+    @apply font-serif text-lg leading-[1.68] break-words md:text-xl;
+  }
+
+  .prose :where(p, ul, ol, blockquote, pre, table, img) {
+    @apply mb-5;
+  }
+
+  .prose h2 {
+    @apply mt-9 mb-3.5 text-[28px] leading-tight;
+  }
+
+  .prose :where(h3, h4, h5, h6) {
+    @apply mt-7 mb-3 text-[22px] leading-tight;
+  }
+
+  .prose ul {
+    @apply list-disc pl-6;
+  }
+
+  .prose ol {
+    @apply list-decimal pl-6;
+  }
+
+  .prose a {
+    @apply text-accent underline underline-offset-4;
+  }
+
+  .prose blockquote {
+    @apply border-l-3 border-accent pl-5 text-muted italic;
+  }
+
+  .prose code {
+    @apply font-mono text-[0.8em];
+  }
+
+  .prose pre {
+    @apply overflow-x-auto rounded-control border border-line bg-panel px-4 py-3.5 text-[17px] leading-relaxed;
+  }
+
+  .prose table {
+    @apply block overflow-x-auto font-sans text-[15px];
+  }
+
+  .prose :where(th, td) {
+    @apply border border-line px-3 py-2 text-left;
+  }
+
+  .prose img {
+    @apply max-w-full rounded-control;
+  }
+
+  .prose hr {
+    @apply my-8 border-line;
+  }
+}

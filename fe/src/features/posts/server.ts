@@ -1,7 +1,9 @@
+import { notFound } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
-import { fromBackend } from '@/lib/backend';
+import { BackendError, fromBackend } from '@/lib/backend';
 import { pageCount, pageFrom, pageSize } from './page';
-import type { Article, ArticlePage } from './types';
+import { isSlug } from './slug';
+import type { Article, ArticlePage, FullArticle } from './types';
 
 export interface ArticleQuery {
   page?: number;
@@ -23,4 +25,16 @@ export const listArticles = createServerFn({ method: 'GET' })
     if (data.tag) query.set('tag', data.tag);
     const { data: articles, meta } = await fromBackend<Article[]>(`/public/posts?${query}`);
     return { articles, page: data.page, pages: pageCount(meta?.total ?? 0) };
+  });
+
+export const getArticle = createServerFn({ method: 'GET' })
+  .validator((slug: string) => String(slug))
+  .handler(async ({ data: slug }): Promise<FullArticle> => {
+    if (!isSlug(slug)) throw notFound();
+    try {
+      return (await fromBackend<FullArticle>(`/public/posts/${slug}`)).data;
+    } catch (error) {
+      if (error instanceof BackendError && error.status === 404) throw notFound();
+      throw error;
+    }
   });
