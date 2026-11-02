@@ -21,3 +21,7 @@ export interface ArticlePage {
   page: number;
   pages: number;
 }
+
+export interface FullArticle extends Article {
+  html: string;
+}
