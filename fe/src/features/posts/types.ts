@@ -20,6 +20,7 @@ export interface ArticlePage {
   articles: Article[];
   page: number;
   pages: number;
+  site?: string;
 }
 
 export interface FullArticle extends Article {
