@@ -12,7 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SiteRouteImport } from './routes/_site'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as StudioRouteImport } from './routes/studio'
 import { Route as SiteIndexRouteImport } from './routes/_site.index'
+import { Route as StudioIndexRouteImport } from './routes/studio.index'
+import { Route as StudioTermsRouteImport } from './routes/studio.terms'
 import { Route as SiteArticlesSlugRouteImport } from './routes/_site.articles.$slug'
 import { Route as SiteSectionsSlugRouteImport } from './routes/_site.sections.$slug'
 import { Route as SiteTagsSlugRouteImport } from './routes/_site.tags.$slug'
@@ -31,10 +34,25 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => SiteRoute,
+} as any)
+const StudioIndexRoute = StudioIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioTermsRoute = StudioTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => StudioRoute,
 } as any)
 const SiteArticlesSlugRoute = SiteArticlesSlugRouteImport.update({
   id: '/articles/$slug',
@@ -56,6 +74,9 @@ export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/studio': typeof StudioRouteWithChildren
+  '/studio/terms': typeof StudioTermsRoute
+  '/studio/': typeof StudioIndexRoute
   '/articles/$slug': typeof SiteArticlesSlugRoute
   '/sections/$slug': typeof SiteSectionsSlugRoute
   '/tags/$slug': typeof SiteTagsSlugRoute
@@ -63,7 +84,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/studio/terms': typeof StudioTermsRoute
   '/': typeof SiteIndexRoute
+  '/studio': typeof StudioIndexRoute
   '/articles/$slug': typeof SiteArticlesSlugRoute
   '/sections/$slug': typeof SiteSectionsSlugRoute
   '/tags/$slug': typeof SiteTagsSlugRoute
@@ -73,7 +96,10 @@ export interface FileRoutesById {
   '/_site': typeof SiteRouteWithChildren
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/studio': typeof StudioRouteWithChildren
+  '/studio/terms': typeof StudioTermsRoute
   '/_site/': typeof SiteIndexRoute
+  '/studio/': typeof StudioIndexRoute
   '/_site/articles/$slug': typeof SiteArticlesSlugRoute
   '/_site/sections/$slug': typeof SiteSectionsSlugRoute
   '/_site/tags/$slug': typeof SiteTagsSlugRoute
@@ -84,6 +110,9 @@ export interface FileRouteTypes {
     | '/'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/studio'
+    | '/studio/terms'
+    | '/studio/'
     | '/articles/$slug'
     | '/sections/$slug'
     | '/tags/$slug'
@@ -91,7 +120,9 @@ export interface FileRouteTypes {
   to:
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/studio/terms'
     | '/'
+    | '/studio'
     | '/articles/$slug'
     | '/sections/$slug'
     | '/tags/$slug'
@@ -100,7 +131,10 @@ export interface FileRouteTypes {
     | '/_site'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/studio'
+    | '/studio/terms'
     | '/_site/'
+    | '/studio/'
     | '/_site/articles/$slug'
     | '/_site/sections/$slug'
     | '/_site/tags/$slug'
@@ -110,6 +144,7 @@ export interface RootRouteChildren {
   SiteRoute: typeof SiteRouteWithChildren
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  StudioRoute: typeof StudioRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -135,12 +170,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_site/': {
       id: '/_site/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof SiteIndexRouteImport
       parentRoute: typeof SiteRoute
+    }
+    '/studio/': {
+      id: '/studio/'
+      path: '/'
+      fullPath: '/studio/'
+      preLoaderRoute: typeof StudioIndexRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/studio/terms': {
+      id: '/studio/terms'
+      path: '/terms'
+      fullPath: '/studio/terms'
+      preLoaderRoute: typeof StudioTermsRouteImport
+      parentRoute: typeof StudioRoute
     }
     '/_site/articles/$slug': {
       id: '/_site/articles/$slug'
@@ -182,10 +238,24 @@ const SiteRouteChildren: SiteRouteChildren = {
 
 const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
 
+interface StudioRouteChildren {
+  StudioTermsRoute: typeof StudioTermsRoute
+  StudioIndexRoute: typeof StudioIndexRoute
+}
+
+const StudioRouteChildren: StudioRouteChildren = {
+  StudioTermsRoute: StudioTermsRoute,
+  StudioIndexRoute: StudioIndexRoute,
+}
+
+const StudioRouteWithChildren =
+  StudioRoute._addFileChildren(StudioRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   SiteRoute: SiteRouteWithChildren,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  StudioRoute: StudioRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

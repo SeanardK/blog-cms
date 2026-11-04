@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router';
+import { createFileRoute, Link, Outlet } from '@tanstack/react-router';
 import { SiteHeader } from '@/components/SiteHeader';
 import { StatusMessage } from '@/components/StatusMessage';
 import { listTerms } from '@/features/taxonomy';
@@ -26,7 +26,10 @@ function SiteLayout() {
         <Outlet />
       </main>
       <footer className="mx-auto max-w-[1120px] px-4 pt-7 pb-10 text-[13px] text-muted md:px-8">
-        Margin is a demo publication. Articles marked Demo are sample content.
+        Margin is a demo publication. Articles marked Demo are sample content.{' '}
+        <Link to="/studio" className="underline underline-offset-4">
+          Studio
+        </Link>
       </footer>
     </>
   );
