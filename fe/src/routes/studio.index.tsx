@@ -1,6 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { listSearch, PostList } from '@/features/editorial';
 
-export const Route = createFileRoute('/studio/')({
-  validateSearch: (search): { status?: 'in_review' } => (search.status === 'in_review' ? { status: 'in_review' } : {}),
-  component: () => <h1 className="p-8 text-3xl">Posts</h1>,
-});
+export const Route = createFileRoute('/studio/')({ validateSearch: listSearch, component: Page });
+
+function Page() {
+  return <PostList {...Route.useSearch()} />;
+}
