@@ -19,6 +19,8 @@ import { Route as StudioTermsRouteImport } from './routes/studio.terms'
 import { Route as SiteArticlesSlugRouteImport } from './routes/_site.articles.$slug'
 import { Route as SiteSectionsSlugRouteImport } from './routes/_site.sections.$slug'
 import { Route as SiteTagsSlugRouteImport } from './routes/_site.tags.$slug'
+import { Route as StudioPostsIdRouteImport } from './routes/studio.posts.$id'
+import { Route as StudioPostsNewRouteImport } from './routes/studio.posts.new'
 
 const SiteRoute = SiteRouteImport.update({
   id: '/_site',
@@ -69,6 +71,16 @@ const SiteTagsSlugRoute = SiteTagsSlugRouteImport.update({
   path: '/tags/$slug',
   getParentRoute: () => SiteRoute,
 } as any)
+const StudioPostsIdRoute = StudioPostsIdRouteImport.update({
+  id: '/posts/$id',
+  path: '/posts/$id',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioPostsNewRoute = StudioPostsNewRouteImport.update({
+  id: '/posts/new',
+  path: '/posts/new',
+  getParentRoute: () => StudioRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
@@ -80,6 +92,8 @@ export interface FileRoutesByFullPath {
   '/articles/$slug': typeof SiteArticlesSlugRoute
   '/sections/$slug': typeof SiteSectionsSlugRoute
   '/tags/$slug': typeof SiteTagsSlugRoute
+  '/studio/posts/$id': typeof StudioPostsIdRoute
+  '/studio/posts/new': typeof StudioPostsNewRoute
 }
 export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
@@ -90,6 +104,8 @@ export interface FileRoutesByTo {
   '/articles/$slug': typeof SiteArticlesSlugRoute
   '/sections/$slug': typeof SiteSectionsSlugRoute
   '/tags/$slug': typeof SiteTagsSlugRoute
+  '/studio/posts/$id': typeof StudioPostsIdRoute
+  '/studio/posts/new': typeof StudioPostsNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -103,6 +119,8 @@ export interface FileRoutesById {
   '/_site/articles/$slug': typeof SiteArticlesSlugRoute
   '/_site/sections/$slug': typeof SiteSectionsSlugRoute
   '/_site/tags/$slug': typeof SiteTagsSlugRoute
+  '/studio/posts/$id': typeof StudioPostsIdRoute
+  '/studio/posts/new': typeof StudioPostsNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -116,6 +134,8 @@ export interface FileRouteTypes {
     | '/articles/$slug'
     | '/sections/$slug'
     | '/tags/$slug'
+    | '/studio/posts/$id'
+    | '/studio/posts/new'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/robots.txt'
@@ -126,6 +146,8 @@ export interface FileRouteTypes {
     | '/articles/$slug'
     | '/sections/$slug'
     | '/tags/$slug'
+    | '/studio/posts/$id'
+    | '/studio/posts/new'
   id:
     | '__root__'
     | '/_site'
@@ -138,6 +160,8 @@ export interface FileRouteTypes {
     | '/_site/articles/$slug'
     | '/_site/sections/$slug'
     | '/_site/tags/$slug'
+    | '/studio/posts/$id'
+    | '/studio/posts/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -219,6 +243,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteTagsSlugRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/studio/posts/$id': {
+      id: '/studio/posts/$id'
+      path: '/posts/$id'
+      fullPath: '/studio/posts/$id'
+      preLoaderRoute: typeof StudioPostsIdRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/studio/posts/new': {
+      id: '/studio/posts/new'
+      path: '/posts/new'
+      fullPath: '/studio/posts/new'
+      preLoaderRoute: typeof StudioPostsNewRouteImport
+      parentRoute: typeof StudioRoute
+    }
   }
 }
 
@@ -241,11 +279,15 @@ const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
 interface StudioRouteChildren {
   StudioTermsRoute: typeof StudioTermsRoute
   StudioIndexRoute: typeof StudioIndexRoute
+  StudioPostsIdRoute: typeof StudioPostsIdRoute
+  StudioPostsNewRoute: typeof StudioPostsNewRoute
 }
 
 const StudioRouteChildren: StudioRouteChildren = {
   StudioTermsRoute: StudioTermsRoute,
   StudioIndexRoute: StudioIndexRoute,
+  StudioPostsIdRoute: StudioPostsIdRoute,
+  StudioPostsNewRoute: StudioPostsNewRoute,
 }
 
 const StudioRouteWithChildren =
