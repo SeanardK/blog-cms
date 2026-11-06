@@ -1,0 +1,17 @@
+export const demoPost = (over: Record<string, unknown> = {}) => ({
+  id: 7,
+  title: 'Demo: draft',
+  slug: 'demo-draft',
+  status: 'draft',
+  author: { id: 'demo-me', name: 'Demo Me' },
+  category: null,
+  tags: [],
+  body: 'Demo body',
+  excerpt: '',
+  coverUrl: '',
+  reviewNote: '',
+  createdAt: '2026-11-01T00:00:00Z',
+  updatedAt: '2026-11-01T00:00:00Z',
+  publishedAt: null,
+  ...over,
+});
