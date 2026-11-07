@@ -6,8 +6,15 @@ import { messageOf, request } from '@/lib/api';
 import { mayEdit } from '../../policy';
 import type { Post, Term } from '../../types';
 import { PostForm } from '../PostForm';
+import { WorkflowPanel } from '../WorkflowPanel';
 
-export function PostEditor({ id, onCreated }: { id: number | null; onCreated?: (post: Post) => void }) {
+interface Props {
+  id: number | null;
+  onCreated?: (post: Post) => void;
+  onDeleted?: () => void;
+}
+
+export function PostEditor({ id, onCreated, onDeleted = () => undefined }: Props) {
   const account = useAccount();
   const post = useQuery({
     queryKey: ['posts', 'one', id],
@@ -46,6 +53,7 @@ export function PostEditor({ id, onCreated }: { id: number | null; onCreated?: (
       tags={terms.data.tags}
       editable={!current || mayEdit(account, current)}
       onCreated={onCreated}
+      controls={current ? (dirty) => <WorkflowPanel post={current} dirty={dirty} onDeleted={onDeleted} /> : undefined}
     />
   );
 }
