@@ -1,0 +1,1 @@
+export { TermManager } from './TermManager';
