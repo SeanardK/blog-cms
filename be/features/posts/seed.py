@@ -32,6 +32,13 @@ samples = [
 ]
 
 
+summaries = {
+    "Demo: how a story moves to publication": "Sample entry about drafts, review, and publishing.",
+    "Demo: writing with Markdown": "Sample entry about headings, lists, quotes, and code.",
+    "Demo: notes from the editorial desk": "Sample entry with notes for writers and editors.",
+}
+
+
 @transaction.atomic
 def seed_demo() -> bool:
     if Post.objects.exists():
@@ -54,6 +61,7 @@ def seed_demo() -> bool:
             title=title,
             slug=title.lower().replace(":", "").replace(" ", "-"),
             body=body,
+            excerpt=summaries.get(title, ""),
             category=categories[category],
             status=status,
             published_at=timezone.now() if status == Status.PUBLISHED else None,

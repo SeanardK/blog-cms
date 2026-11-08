@@ -10,7 +10,7 @@ const meta = {
   title: 'Posts/ArticleView',
   component: ArticleView,
   decorators: [(Story) => withRouter(<Story />)],
-  args: { article: { ...demoArticle(), html } },
+  args: { article: { ...demoArticle(), summary: 'Demo summary.', html } },
 } satisfies Meta<typeof ArticleView>;
 
 export default meta;

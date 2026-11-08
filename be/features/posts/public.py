@@ -76,7 +76,9 @@ def public_detail(request: Request, slug: str) -> Response:
     post = published().filter(slug=slug).first()
     if post is None:
         raise NotFound()
-    return ok({**public_item(post), "html": render_markdown(post.body)}, "Article found.")
+    return ok(
+        {**public_item(post), "summary": post.excerpt, "html": render_markdown(post.body)}, "Article found."
+    )
 
 
 @api_view(["GET"])
