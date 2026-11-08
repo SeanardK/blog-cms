@@ -44,9 +44,10 @@
     "dev": "vite dev --port 3000",
     "build": "vite build && tsc --noEmit",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src .storybook",
+    "lint": "eslint src server .storybook",
     "test": "vitest run",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build --disable-telemetry"
+    "build-storybook": "storybook build --disable-telemetry",
+    "start": "node server/start.mjs"
   }
 }
