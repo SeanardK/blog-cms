@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+storybook-static
+.tanstack
+.env
+.env.*
+.git
+*.log
+src/**/*.test.ts
+src/**/*.test.tsx
+src/**/*.stories.tsx
+server/*.test.mjs
+src/test
