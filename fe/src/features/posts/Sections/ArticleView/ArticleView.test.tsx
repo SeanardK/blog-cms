@@ -6,7 +6,10 @@ import { ArticleView } from './ArticleView';
 
 describe('article page', () => {
   it('has one top heading, the body, and links to where it is filed', () => {
-    render(withRouter(<ArticleView article={{ ...demoArticle(), html: '<h2>Inside</h2><p>Body text</p>' }} />));
+    const article = { ...demoArticle(), summary: '', html: '<h2>Inside</h2><p>Body text</p>' };
+    render(withRouter(<ArticleView article={article} />));
+
+    expect(screen.queryByText('Demo summary.')).not.toBeInTheDocument();
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getByRole('heading', { level: 2, name: 'Inside' })).toBeInTheDocument();

@@ -41,7 +41,7 @@ export function ArticleView({ article }: { article: FullArticle }) {
       </dl>
       <article className="min-w-0 pt-6 pb-14 md:pt-13 md:pl-10">
         <h1 className="mb-4 text-[34px] leading-[1.08] text-balance break-words md:text-5xl">{article.title}</h1>
-        <p className="mb-8 font-serif text-[21px] text-muted italic">{article.excerpt}</p>
+        {article.summary && <p className="mb-8 font-serif text-[21px] text-muted italic">{article.summary}</p>}
         {article.coverUrl && (
           <img
             src={article.coverUrl}

@@ -95,3 +95,14 @@ def test_lists_slugs_for_the_sitemap(editor, anonymous):
 
 def test_is_read_only(editor, anonymous):
     assert anonymous.post(path, {}, format="json").status_code == 405
+
+
+def test_gives_a_summary_only_when_the_writer_wrote_one(editor, anonymous):
+    filled = publish(editor, "Filled", excerpt="Chosen summary")
+    empty = publish(editor, "Empty")
+
+    def article(post):
+        return anonymous.get(f"{path}/{post['slug']}").json()["data"]
+
+    assert article(filled)["summary"] == "Chosen summary"
+    assert (article(empty)["summary"], article(empty)["excerpt"]) == ("", "Body.")

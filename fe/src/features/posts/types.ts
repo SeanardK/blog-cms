@@ -25,4 +25,5 @@ export interface ArticlePage {
 
 export interface FullArticle extends Article {
   html: string;
+  summary: string;
 }
