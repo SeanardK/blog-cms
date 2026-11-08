@@ -1,0 +1,32 @@
+services:
+  backend:
+    build: ./be
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY}
+      ALLOWED_HOSTS: localhost,127.0.0.1,backend
+      KEYCLOAK_ISSUER: ${KEYCLOAK_URL:?set KEYCLOAK_URL}/realms/${KEYCLOAK_REALM:-seanard-portfolio}
+      KEYCLOAK_JWKS_URL: ${KEYCLOAK_JWKS_URL:-}
+      KEYCLOAK_AUDIENCE: ${KEYCLOAK_AUDIENCE:-blog-api}
+      KEYCLOAK_CLIENT_ID: ${KEYCLOAK_CLIENT_ID:-blog-web}
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      RUN_MIGRATIONS: ${RUN_MIGRATIONS:-false}
+      RUN_SEED: ${RUN_SEED:-false}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  frontend:
+    build: ./fe
+    environment:
+      API_URL: http://backend:8000
+      APP_URL: ${APP_URL:?set APP_URL}
+      KEYCLOAK_URL: ${KEYCLOAK_URL:?set KEYCLOAK_URL}
+      KEYCLOAK_REALM: ${KEYCLOAK_REALM:-seanard-portfolio}
+      KEYCLOAK_CLIENT_ID: ${KEYCLOAK_CLIENT_ID:-blog-web}
+    ports:
+      - "${WEB_PORT:-4500}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
