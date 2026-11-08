@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router';
 import { BrandMark } from '@/components/BrandMark';
 
-const item = 'inline-block py-1 whitespace-nowrap text-muted hover:text-fg';
-const active = { className: '!text-fg shadow-[0_2px_0_var(--color-accent)]' };
+const item = 'inline-block border-b-2 border-transparent py-1 whitespace-nowrap text-muted hover:text-fg';
+const active = { className: '!border-accent !text-fg' };
 
 export function SiteHeader({ sections }: { sections: { name: string; slug: string }[] }) {
   return (
