@@ -9,7 +9,7 @@ import type { ListSearch } from '../../search';
 import { statuses, statusNames, type PostItem } from '../../types';
 
 const limit = 20;
-const tab = 'shrink-0 py-2.5 text-sm whitespace-nowrap';
+const tab = 'shrink-0 border-b-2 py-2.5 text-sm whitespace-nowrap';
 
 export function PostList({ status, page = 1 }: ListSearch) {
   const query = useQuery({
@@ -36,7 +36,7 @@ export function PostList({ status, page = 1 }: ListSearch) {
             to="/studio"
             search={value ? { status: value } : {}}
             aria-current={value === status ? 'page' : undefined}
-            className={`${tab} ${value === status ? 'text-fg shadow-[0_2px_0_var(--color-accent)]' : 'text-muted'}`}
+            className={`${tab} ${value === status ? 'border-accent text-fg' : 'border-transparent text-muted'}`}
           >
             {value ? statusNames[value] : 'All'}
           </Link>
